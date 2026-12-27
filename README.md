@@ -2,11 +2,9 @@
 
 Pulse is a native macOS system monitor built with SwiftUI. Its dashboard and menu bar show live CPU, memory, GPU, temperature, energy, network, storage, and process data. Available measurements depend on the machine and macOS version.
 
-## Download
+## Get Pulse
 
-[Pulse 1.0.1 for Apple Silicon (DMG)](https://github.com/CurtCHhat/Pulse/releases/download/v1.0.1/Pulse-1.0.1-arm64.dmg) · [ZIP](https://github.com/CurtCHhat/Pulse/releases/download/v1.0.1/Pulse-1.0.1-arm64.zip) · [SHA-256](https://github.com/CurtCHhat/Pulse/releases/download/v1.0.1/SHA256SUMS.txt)
-
-Download access currently requires permission to the repository. Open the DMG and drag Pulse to Applications, or extract the ZIP and move Pulse.app there. The build is ad hoc signed. It has no Developer ID Application signature and has not been notarized by Apple. With Gatekeeper enabled and the Mac set to allow only App Store apps, macOS blocked the test launch of the downloaded v1.0.1 bundle. Keep Gatekeeper enabled. A Developer ID–signed, notarized build is pending for public distribution. Apple Silicon and macOS 14 or later are required. GPU, temperature and power readings depend on available system counters and sensors.
+Pulse is free and open source under the MIT license. Get the source from [GitHub Releases](https://github.com/CurtCHhat/Pulse/releases) or clone the repository. Releases provide source archives for local builds.
 
 ## Screenshots
 
@@ -16,14 +14,20 @@ Download access currently requires permission to the repository. Open the DMG an
 
 ## Build and run
 
-The app bundle build targets Apple Silicon and macOS 14 or later. Install Xcode or the Xcode Command Line Tools.
+You need an Apple Silicon Mac running macOS 14 or later and Xcode or the Xcode Command Line Tools with a macOS SDK.
 
 ```sh
+git clone https://github.com/CurtCHhat/Pulse.git
+cd Pulse
 ./build.sh
 open .build/Pulse.app
 ```
 
-The build produces a locally ad hoc signed app. The Swift package also defines an executable target for development. It has no third-party package dependencies.
+The script compiles an arm64 app and signs it ad hoc for local use. Developer ID signing and Apple notarization are unavailable for this release. Keep Gatekeeper enabled. You can move the locally built `Pulse.app` from `.build/` to Applications.
+
+Intel Macs are outside the build target. Apple Silicon sensor support varies by Mac and macOS version. GPU counters, temperature, and power may display N/A when compatible data is unavailable. The app has been tested on an M2 Max and built and tested on the GitHub Actions macOS 15 arm64 runner. macOS 14 is the deployment target.
+
+The Swift package has no third-party package dependencies.
 
 ## Checks
 
