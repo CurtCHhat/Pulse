@@ -6,7 +6,7 @@ Pulse is a native macOS system monitor built with SwiftUI. Its dashboard and men
 
 [Pulse 1.0.1 for Apple Silicon (DMG)](https://github.com/CurtCHhat/Pulse/releases/download/v1.0.1/Pulse-1.0.1-arm64.dmg) · [ZIP](https://github.com/CurtCHhat/Pulse/releases/download/v1.0.1/Pulse-1.0.1-arm64.zip) · [SHA-256](https://github.com/CurtCHhat/Pulse/releases/download/v1.0.1/SHA256SUMS.txt)
 
-Download access currently requires permission to the repository. Open the DMG and drag Pulse to Applications, or extract the ZIP and move Pulse.app there. The build is ad hoc signed and has not been notarized. macOS Gatekeeper may block a downloaded copy. Apple Silicon and macOS 14 or later are required. GPU, temperature and power readings depend on available system counters and sensors.
+Download access currently requires permission to the repository. Open the DMG and drag Pulse to Applications, or extract the ZIP and move Pulse.app there. The build is ad hoc signed. It has no Developer ID Application signature and has not been notarized by Apple. With Gatekeeper enabled and the Mac set to allow only App Store apps, macOS blocked the test launch of the downloaded v1.0.1 bundle. Keep Gatekeeper enabled. A Developer ID–signed, notarized build is pending for public distribution. Apple Silicon and macOS 14 or later are required. GPU, temperature and power readings depend on available system counters and sensors.
 
 ## Screenshots
 
