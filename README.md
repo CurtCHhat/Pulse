@@ -29,4 +29,4 @@ The first check exercises local telemetry and view layout. The second injects sl
 - [Security](SECURITY.md)
 - [Publication audit](SECURITY_AUDIT.md)
 
-A distribution license is pending.
+Pulse is available under the [MIT License](LICENSE).
