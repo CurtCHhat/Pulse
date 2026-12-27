@@ -5,7 +5,7 @@ struct MenuBarView: View {
   var body: some View {
     let labels = Page.menu.filter { !m.menuHidden.contains($0) }.map { p in
       let d = m.latest(p)
-      guard d.available else { return (p == .memory ? "RAM" : p.rawValue) + " —" }
+      guard d.available else { return (p == .memory ? "RAM" : p.rawValue) + " N/A" }
       return p == .memory
         ? "RAM \(Int((d.current/ram*100).rounded()))%" : p.rawValue + " " + d.value + "%"
     }

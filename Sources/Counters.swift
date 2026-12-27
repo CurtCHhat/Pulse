@@ -118,7 +118,7 @@ struct DiskMonitor {
       [
         ("Free", decimal(free.doubleValue / 1e9) + " GB"),
         ("Total", decimal(size.doubleValue / 1e9) + " GB"),
-        ("Read", rates.map { speed($0[0]) } ?? "—"), ("Write", rates.map { speed($0[1]) } ?? "—"),
+        ("Read", rates.map { speed($0[0]) } ?? "N/A"), ("Write", rates.map { speed($0[1]) } ?? "N/A"),
       ]
     )
   }

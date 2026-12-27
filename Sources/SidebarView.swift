@@ -37,9 +37,14 @@ struct SidebarView: View {
       row(.settings)
       Divider().padding(.vertical, 10)
       VStack(alignment: .leading, spacing: 5) {
-        Text(m.chip.isEmpty ? "Mac" : m.chip).fontWeight(.medium)
-        Text("\(Int(ram)) GiB RAM").font(.meter(11)).opacity(0.7)
-      }.padding(.leading, 10)
+        Text(HardwareInfo.processor).fontWeight(.medium)
+        VStack(alignment: .leading, spacing: 3) {
+          Text(HardwareInfo.model)
+          Text("CPU \(HardwareInfo.cpuCores) · GPU \(HardwareInfo.gpuCores)")
+          Text(HardwareInfo.memory)
+          Text("macOS \(HardwareInfo.macOS) · \(HardwareInfo.architecture)")
+        }.font(.meter(11)).opacity(0.7)
+      }.lineLimit(1).minimumScaleFactor(0.75).padding(.leading, 10)
     }.padding(.horizontal, 11).padding(.top, 40).padding(.bottom, 22)
   }
 }

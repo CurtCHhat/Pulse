@@ -63,7 +63,7 @@ struct Unavailable: View {
   let d: Reading
   var body: some View {
     VStack(alignment: .leading, spacing: 9) {
-      Text(d.sample == nil ? "Sampling…" : "Unavailable").font(.title2)
+      Text(d.sample == nil ? "Sampling…" : "N/A").font(.title2)
       Text("Waiting for a valid reading").foregroundStyle(.secondary)
     }
   }

@@ -33,7 +33,7 @@ struct History: View {
       }.id(m.span).accessibilityElement(children: .ignore).accessibilityLabel(
         page.title + " history")
     } else {
-      Text("—").foregroundStyle(.secondary)
+      Text("N/A").foregroundStyle(.secondary)
     }
   }
 }

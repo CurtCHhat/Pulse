@@ -4,9 +4,6 @@ import IOKit
 // Read-only AppleSMC request layout. Only read-info (9) and read-bytes (5).
 struct TemperatureMonitor {
   static func read() -> [String: Double] {
-    guard (registry("IOAccelerator", "model").first as? String)?.contains("M2") == true else {
-      return [:]
-    }
     let service = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("AppleSMC"))
     guard service != 0 else { return [:] }
     defer { IOObjectRelease(service) }
@@ -33,7 +30,7 @@ struct TemperatureMonitor {
         }
       }
       let v = reply.withUnsafeBytes { Double($0.loadUnaligned(fromByteOffset: 48, as: Float.self)) }
-      return v.isFinite && v > 0 && v < 130 ? v : nil
+      return v.isFinite && (key == "PSTR" ? v >= 0 : v > 0 && v < 130) ? v : nil
     }
     var readings: [String: Double] = [:]
     for key in [

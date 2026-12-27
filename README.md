@@ -2,6 +2,18 @@
 
 Pulse is a native macOS system monitor built with SwiftUI. Its dashboard and menu bar show live CPU, memory, GPU, temperature, energy, network, storage, and process data. Available measurements depend on the machine and macOS version.
 
+## Download
+
+[Pulse 1.0.1 for Apple Silicon (DMG)](https://github.com/CurtCHhat/Pulse/releases/download/v1.0.1/Pulse-1.0.1-arm64.dmg) · [ZIP](https://github.com/CurtCHhat/Pulse/releases/download/v1.0.1/Pulse-1.0.1-arm64.zip) · [SHA-256](https://github.com/CurtCHhat/Pulse/releases/download/v1.0.1/SHA256SUMS.txt)
+
+Download access currently requires permission to the repository. Open the DMG and drag Pulse to Applications, or extract the ZIP and move Pulse.app there. The build is ad hoc signed and has not been notarized. macOS Gatekeeper may block a downloaded copy. Apple Silicon and macOS 14 or later are required. GPU, temperature and power readings depend on available system counters and sensors.
+
+## Screenshots
+
+![Pulse CPU detail in dark mode](docs/screenshots/cpu.png)
+
+![Pulse Memory detail in light mode at compact window size](docs/screenshots/memory.png)
+
 ## Build and run
 
 The app bundle build targets Apple Silicon and macOS 14 or later. Install Xcode or the Xcode Command Line Tools.

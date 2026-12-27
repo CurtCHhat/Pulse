@@ -1,0 +1,19 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: test "$(uname -m)" = arm64
+      - run: ./build.sh
+      - run: codesign --verify --strict .build/Pulse.app
+      - run: ./check.sh
+      - run: ./check.sh Checks/Sleep.swift

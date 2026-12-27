@@ -95,12 +95,13 @@ struct DetailView: View {
           }.font(.meter(10)).frame(height: 73).modifier(Panel())
         case .temperature:
           VStack(alignment: .leading, spacing: 14) {
-            Caption("Sensor readings · 0–100 °C")
+            let upper = max(100, (facts.map { number($0.1) }.max() ?? 0).rounded(.up))
+            Caption("Sensor readings · 0–\(Int(upper)) °C")
             ForEach(facts.indices, id: \.self) { i in
               HStack {
                 Text(facts[i].0).lineLimit(1).frame(width: 74, alignment: .leading)
-                if facts[i].1 != "—" {
-                  Segments(fraction: number(facts[i].1) / 100, tint: .primary)
+                if facts[i].1 != "N/A" {
+                  Segments(fraction: number(facts[i].1) / upper, tint: .primary)
                 } else {
                   Spacer()
                 }

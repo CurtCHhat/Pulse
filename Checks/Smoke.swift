@@ -3,6 +3,22 @@ import SwiftUI
 @main struct Smoke {
   @MainActor static func main() async {
     _ = NSApplication.shared
+    precondition(HardwareInfo.model != "N/A" && !HardwareInfo.model.isEmpty)
+    precondition(HardwareInfo.processor != "N/A" && !HardwareInfo.processor.isEmpty)
+    precondition(Int(HardwareInfo.cpuCores) == sysValue("hw.physicalcpu", Int32(0)).map(Int.init))
+    precondition(HardwareInfo.memory == decimal(Double(ProcessInfo.processInfo.physicalMemory) / gib, 0) + " GiB RAM")
+    precondition(HardwareInfo.macOS.hasPrefix(String(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) + "."))
+    #if arch(arm64)
+      precondition(HardwareInfo.architecture == "arm64")
+    #endif
+    if let cores = HardwareInfo.gpuCoreCount, cores > 0 {
+      precondition(HardwareInfo.gpuCores == String(cores))
+    } else {
+      precondition(HardwareInfo.gpuCores == "N/A")
+    }
+    print("System info:", HardwareInfo.model, HardwareInfo.processor, HardwareInfo.cpuCores,
+      HardwareInfo.gpuCores, HardwareInfo.memory, HardwareInfo.macOS, HardwareInfo.architecture)
+
     let service = SystemMonitorService()
     let suite = "PulseTests." + UUID().uuidString
     let prefs = UserDefaults(suiteName: suite)!
@@ -48,6 +64,15 @@ import SwiftUI
         host.layoutSubtreeIfNeeded()
         precondition(host.fittingSize == size)
       }
+    }
+    for count in [8, 24] {
+      m.page = .cpu
+      m.cores = Array(repeating: 25, count: count)
+      let view = DashboardView().environmentObject(m).frame(width: 840, height: 580)
+      let host = NSHostingView(rootView: view)
+      host.frame = CGRect(x: 0, y: 0, width: 840, height: 580)
+      host.layoutSubtreeIfNeeded()
+      precondition(host.fittingSize == CGSize(width: 840, height: 580))
     }
     for hidden in [Set<Page>(), Set(Page.menu)] {
       m.menuHidden = hidden

@@ -15,6 +15,7 @@ func memoryText(_ value: Double) -> String {
 }
 enum MemoryMonitor {
   static func sample() -> (Double, [(String, String)])? {
+    guard ram > 0 else { return nil }
     var vm = vm_statistics64()
     var n = mach_msg_type_number_t(MemoryLayout.size(ofValue: vm) / 4)
     let result = withUnsafeMutablePointer(to: &vm) { ptr in
@@ -29,10 +30,10 @@ enum MemoryMonitor {
     let app = max(0, Double(vm.internal_page_count) - Double(vm.purgeable_count)) * scale
     let free = max(0, Double(vm.free_count) - Double(vm.speculative_count)) * scale
     let swap =
-      sysValue("vm.swapusage", xsw_usage()).map { memoryText(Double($0.xsu_used) / gib) } ?? "—"
+      sysValue("vm.swapusage", xsw_usage()).map { memoryText(Double($0.xsu_used) / gib) } ?? "N/A"
     let pressure =
       [1: "Normal", 2: "Warning", 4: "Critical"][
-        Int(sysValue("kern.memorystatus_vm_pressure_level", Int32(0)) ?? 0)] ?? "—"
+        Int(sysValue("kern.memorystatus_vm_pressure_level", Int32(0)) ?? 0)] ?? "N/A"
     // Purgeable pages can still be resident. Do not subtract them from used a second time.
     let used = ram - free - Double(vm.external_page_count) * scale
     guard used.isFinite, used >= 0, used <= ram else { return nil }

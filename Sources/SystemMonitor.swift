@@ -62,7 +62,7 @@ struct Reading {
   var available: Bool { sample?.value != nil }
   var unit: String { sample?.unit ?? "" }
   var current: Double { sample?.value ?? 0 }
-  var value: String { available ? format(current) : "—" }
+  var value: String { available ? format(current) : "N/A" }
   func format(_ n: Double) -> String {
     decimal(n, unit == "%" ? 0 : unit == "MB/s" ? 3 : unit == "GiB" ? 2 : 1)
   }
@@ -111,7 +111,6 @@ final class Model: ObservableObject {
   var tasks: [TaskRow] = []
   var cores: [Double] = []
   var dashboard = true
-  var chip = ""
   var upload = MetricsHistory()
   private var service = SystemMonitorService()
   private var asleep = false
@@ -162,7 +161,6 @@ final class Model: ObservableObject {
     }
     if dashboard, let rows = batch.rows, page == .processes || page == .overview { tasks = rows }
     if let c = batch.cores { cores = c }
-    if let name = batch.chip { chip = name }
   }
   private func sleep() {
     guard !asleep else { return }

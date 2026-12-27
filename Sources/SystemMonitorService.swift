@@ -6,7 +6,6 @@ struct Batch {
   var values: [Page: Sample] = [:]
   var cores: [Double]?
   var rows: [TaskRow]?
-  var chip: String?
   var upload: Double?
 }
 actor SystemMonitorService {
@@ -36,7 +35,7 @@ actor SystemMonitorService {
       batch.values[.cpu] = Sample(
         totals[0] + totals[1], "%",
         zip(["User", "System", "Idle"], totals).map { ($0, decimal($1) + "%") } + [
-          ("Processes", count > 0 ? String(count) : "—"), ("Cores", String(cores.count)),
+          ("Processes", count > 0 ? String(count) : "N/A"), ("Cores", String(cores.count)),
         ])
     } else {
       batch.values[.cpu] = Sample(nil, "%", [])
@@ -57,14 +56,13 @@ actor SystemMonitorService {
     let gpu = registry("IOAccelerator", "PerformanceStatistics").first as? [String: NSNumber]
     let load = gpu?["Device Utilization %"]?.doubleValue
     if let load, (0...100).contains(load) {
-      let cores = registry("IOAccelerator", "gpu-core-count").first as? NSNumber
       func stat(_ key: String) -> String {
-        gpu?[key + " Utilization %"].map { decimal($0.doubleValue, 0) + "%" } ?? "—"
+        gpu?[key + " Utilization %"].map { decimal($0.doubleValue, 0) + "%" } ?? "N/A"
       }
       batch.values[.gpu] = Sample(
         load, "%",
         [
-          ("GPU cores", cores?.stringValue ?? "—"), ("Renderer", stat("Renderer")),
+          ("GPU cores", HardwareInfo.gpuCores), ("Renderer", stat("Renderer")),
           ("Idle", decimal(100 - load, 0) + "%"), ("Tiler", stat("Tiler")),
         ])
     } else {
@@ -76,13 +74,12 @@ actor SystemMonitorService {
 actor SensorMonitor {
   func read() -> Batch {
     var b = Batch()
-    b.chip = registry("IOAccelerator", "model").first as? String
     let values = TemperatureMonitor.read()
     func average(_ prefix: String) -> Double? {
       let group = values.filter { $0.key.hasPrefix(prefix) && $0.value > 10 }.values
       return group.isEmpty ? nil : group.reduce(0, +) / Double(group.count)
     }
-    func temp(_ n: Double?) -> String { n.map { decimal($0) + " °C" } ?? "—" }
+    func temp(_ n: Double?) -> String { n.map { decimal($0) + " °C" } ?? "N/A" }
     let cpu = average("Tp")
     b.values[.temperature] = Sample(
       cpu, "°C",
@@ -93,20 +90,20 @@ actor SensorMonitor {
     func battery(_ key: String) -> NSNumber? {
       registry("AppleSmartBattery", key).first as? NSNumber
     }
-    let level = battery("CurrentCapacity").map { $0.stringValue + "%" } ?? "—"
-    let power = battery("ExternalConnected").map { $0.boolValue ? "Adapter" : "Battery" } ?? "—"
+    let level = battery("CurrentCapacity").map { $0.stringValue + "%" } ?? "N/A"
+    let power = battery("ExternalConnected").map { $0.boolValue ? "Adapter" : "Battery" } ?? "N/A"
     let status =
       battery("IsCharging").map {
         $0.boolValue ? "Charging" : power == "Battery" ? "Discharging" : "Not charging"
-      } ?? "—"
+      } ?? "N/A"
     let thermal =
       ["Nominal", "Fair", "Serious", "Critical"][
-        safe: ProcessInfo.processInfo.thermalState.rawValue] ?? "—"
+        safe: ProcessInfo.processInfo.thermalState.rawValue] ?? "N/A"
     b.values[.energy] = Sample(
       values["PSTR"], "W",
       [
         ("Battery", level), ("Source", power), ("Status", status),
-        ("Cycles", battery("CycleCount")?.stringValue ?? "—"), ("Thermal state", thermal),
+        ("Cycles", battery("CycleCount")?.stringValue ?? "N/A"), ("Thermal state", thermal),
       ])
     return b
   }
